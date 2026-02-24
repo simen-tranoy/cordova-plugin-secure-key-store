@@ -99,11 +99,15 @@ public class SecureKeyStore extends CordovaPlugin {
             String message = e.getMessage();
             Log.e(Constants.TAG, "Exception: " + message);
 
-            JSONObject errorObj = new JSONObject();
-            errorObj.put("code", 9);
-            errorObj.put("api-level", Build.VERSION.SDK_INT);
-            errorObj.put("message", message);
-            callbackContext.error(errorObj);
+            try {
+                JSONObject errorObj = new JSONObject();
+                errorObj.put("code", 9);
+                errorObj.put("api-level", Build.VERSION.SDK_INT);
+                errorObj.put("message", message);
+                callbackContext.error(errorObj);
+            } catch (JSONException je) {
+                callbackContext.error(message);
+            }
         }
     }
 
@@ -135,11 +139,15 @@ public class SecureKeyStore extends CordovaPlugin {
             String message = e.getMessage();
             Log.e(Constants.TAG, "Exception: " + message);
 
-            JSONObject errorObj = new JSONObject();
-            errorObj.put("code", 1);
-            errorObj.put("api-level", Build.VERSION.SDK_INT);
-            errorObj.put("message", message);
-            callbackContext.error(errorObj);
+            try {
+                JSONObject errorObj = new JSONObject();
+                errorObj.put("code", 1);
+                errorObj.put("api-level", Build.VERSION.SDK_INT);
+                errorObj.put("message", message);
+                callbackContext.error(errorObj);
+            } catch (JSONException je) {
+                callbackContext.error(message);
+            }
         }
     }
 
@@ -153,11 +161,15 @@ public class SecureKeyStore extends CordovaPlugin {
             String message = e.getMessage();
             Log.e(Constants.TAG, "Exception: " + message);
 
-            JSONObject errorObj = new JSONObject();
-            errorObj.put("code", 6);
-            errorObj.put("api-level", Build.VERSION.SDK_INT);
-            errorObj.put("message", message);
-            callbackContext.error(errorObj);
+            try {
+                JSONObject errorObj = new JSONObject();
+                errorObj.put("code", 6);
+                errorObj.put("api-level", Build.VERSION.SDK_INT);
+                errorObj.put("message", message);
+                callbackContext.error(errorObj);
+            } catch (JSONException je) {
+                callbackContext.error(message);
+            }
         }
     }
 
