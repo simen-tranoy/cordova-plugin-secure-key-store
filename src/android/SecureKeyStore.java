@@ -1,7 +1,6 @@
 package com.securekeystore.plugin;
 
 // Secure key store main class
-
 import org.apache.cordova.CordovaPlugin;
 import org.apache.cordova.CallbackContext;
 
@@ -31,10 +30,8 @@ import javax.crypto.CipherOutputStream;
 import javax.security.auth.x500.X500Principal;
 
 public class SecureKeyStore extends CordovaPlugin {
-
     @Override
     public boolean execute(String action, JSONArray args, CallbackContext callbackContext) throws JSONException {
-
         if (action.equals("set")) {
             String alias = args.getString(0);
             String input = args.getString(1);
@@ -58,9 +55,7 @@ public class SecureKeyStore extends CordovaPlugin {
     }
 
     private void encrypt(String alias, String input, CallbackContext callbackContext) {
-
         try {
-
             KeyStore keyStore = KeyStore.getInstance(getKeyStore());
             keyStore.load(null);
 
@@ -101,17 +96,19 @@ public class SecureKeyStore extends CordovaPlugin {
             callbackContext.success("key created and stored successfully");
 
         } catch (Exception e) {
-            Log.e(Constants.TAG, "Exception: " + e.getMessage());
-            callbackContext.error(
-                    "{\"code\": 9, \"api-level\": " + Build.VERSION.SDK_INT + ",\"message\": \"" + e.getMessage() + "\"}");
-        }
+            String message = e.getMessage();
+            Log.e(Constants.TAG, "Exception: " + message);
 
+            JSONObject errorObj = new JSONObject();
+            errorObj.put("code", 9);
+            errorObj.put("api-level", Build.VERSION.SDK_INT);
+            errorObj.put("message", message);
+            callbackContext.error(errorObj);
+        }
     }
 
     private void decrypt(String alias, CallbackContext callbackContext) {
-
         try {
-
             KeyStore keyStore = KeyStore.getInstance(getKeyStore());
             keyStore.load(null);
             PrivateKey privateKey = (PrivateKey) keyStore.getKey(alias, null);
@@ -135,9 +132,14 @@ public class SecureKeyStore extends CordovaPlugin {
             callbackContext.success(finalText);
 
         } catch (Exception e) {
-            Log.e(Constants.TAG, "Exception: " + e.getMessage());
-            callbackContext.error(
-                    "{\"code\": 1, \"api-level\": " + Build.VERSION.SDK_INT + ", \"message\": \"" + e.getMessage() + "\"}");
+            String message = e.getMessage();
+            Log.e(Constants.TAG, "Exception: " + message);
+
+            JSONObject errorObj = new JSONObject();
+            errorObj.put("code", 1);
+            errorObj.put("api-level", Build.VERSION.SDK_INT);
+            errorObj.put("message", message);
+            callbackContext.error(errorObj);
         }
     }
 
@@ -148,9 +150,14 @@ public class SecureKeyStore extends CordovaPlugin {
             callbackContext.success("keys removed successfully");
 
         } catch (Exception e) {
-            Log.e(Constants.TAG, "Exception: " + e.getMessage());
-            callbackContext.error(
-                    "{\"code\": 6, \"api-level\": " + Build.VERSION.SDK_INT + ", \"message\": \"" + e.getMessage() + "\"}");
+            String message = e.getMessage();
+            Log.e(Constants.TAG, "Exception: " + message);
+
+            JSONObject errorObj = new JSONObject();
+            errorObj.put("code", 6);
+            errorObj.put("api-level", Build.VERSION.SDK_INT);
+            errorObj.put("message", message);
+            callbackContext.error(errorObj);
         }
     }
 
@@ -171,5 +178,4 @@ public class SecureKeyStore extends CordovaPlugin {
             }
         }
     }
-
 }
